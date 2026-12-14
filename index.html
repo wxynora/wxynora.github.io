@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#fce1f5">
+ <link rel="icon" href="data:,">
+ <title>sumika的百宝袋 · wxynora</title>
+</head>
+<body>
+ <main>
+  <div class="sky" aria-hidden="true">
+    <div class="sparkles"></div>
+  </div>
+  <header>
+    <a class="brand" href="./"><b class="logo">♥</b>wxynora</a>
+    <nav aria-label="合集">
+      <button data-tab="home" class="active" aria-current="page"><i data-icon="pocket"></i>百宝袋</button>
+      <button data-tab="projects"><i data-icon="grid"></i>项目清单</button>
+      <button data-tab="guides"><i data-icon="book"></i>文字教程</button>
+    </nav>
+    <div class="actions">
+      <button class="circle" id="search" aria-label="搜索项目和教程"><i data-icon="search"></i></button>
+      <a class="circle" id="profile" target="_blank" rel="noopener noreferrer" aria-label="wxynora 的 GitHub 主页"><i data-icon="github"></i></a>
+    </div>
+  </header>
+  <section class="stage" aria-label="百宝袋">
+   <div class="intro">
+     <h1><em>My</em> Pocket<span>!</span></h1>
+     <p>✦　sumika的百宝袋　✦</p>
+   </div>
+   <div class="toys"></div>
+   <div class="controls">
+    <button data-step="-1" aria-label="上一件">◀</button>
+    <b class="count"></b>
+    <button data-step="1" aria-label="下一件">▶</button>
+   </div>
+   <span class="announce" aria-live="polite"></span>
+  </section>
+ </main>
+ <dialog id="catalog" aria-labelledby="catalogTitle">
+  <div class="panel">
+   <button class="close circle" aria-label="关闭"><i data-icon="close"></i></button>
+   <h2 id="catalogTitle"></h2>
+   <label><i data-icon="search"></i><input type="search" aria-label="搜索" placeholder="输入名称或关键词"></label>
+   <div class="results"></div>
+  </div>
+ </dialog>
+ <dialog id="details" aria-labelledby="detailTitle">
+  <div class="panel">
+    <button class="close circle" aria-label="关闭"><i data-icon="close"></i></button>
+    <div class="impact" aria-hidden="true"><b></b><i></i></div>
+    <div class="display">
+      <div class="model" tabindex="0" role="group" aria-label="拖动或按左右键旋转物件"></div>
+    </div>
+    <article>
+      <div class="meta"><div class="type"></div><strong class="number"></strong></div>
+      <h2 id="detailTitle"></h2>
+      <p></p><ul></ul>
+      <div class="buttons">
+        <a class="visit" target="_blank" rel="noopener noreferrer"></a>
+        <button class="openGuide">阅读教程 <i data-icon="book"></i></button><button class="copy"><i data-icon="copy"></i>复制链接</button>
+      </div>
+      <div role="status"></div>
+    </article>
+  </div>
+ </dialog>
+ <dialog id="reader" aria-label="教程全文">
+  <div class="panel">
+   <div class="reading-tools" tabindex="-1" autofocus>
+    <button class="textCopy"><i data-icon="copy"></i>复制全文</button>
+    <a class="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 .md</a>
+    <button class="close" aria-label="关闭"><i data-icon="close"></i></button>
+   </div>
+   <div role="status"></div>
+   <div class="paper-head"><span></span></div>
+   <section id="content"></section>
+  </div>
+ </dialog>
+ <script type="module" src="./main.js"></script>
+</body>
+</html>
