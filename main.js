@@ -1,11 +1,10 @@
 import {playground} from './field.js'
 import {focusObject} from './focus.js'
-import '@fontsource-variable/nunito/index.css'
-import './style.css'
-import {read} from './reader.js'
+import {read} from './reader.js?v=2'
 
 import { projects, profile, guides } from './collection.js'
 
+const assets = import.meta.env?.BASE_URL ?? './public/'
 const icons = {
   pocket: '<path d="M2 7h20v2a10 10 0 01-20 0z"/><path d="M3 11h18"/>',
   grid: [3,14].flatMap(x => [3,14].map(y => `<rect x="${x}" y="${y}" width="7" height="7" rx="2"/>`)).join(''),
@@ -23,7 +22,7 @@ document.querySelectorAll('i[data-icon]').forEach(el => el.outerHTML = icon(el.d
 $('#profile').href = profile
 function device(name){
   const image=new Image()
-  image.src='./pocket/'+name+'.webp'
+  image.src=assets+'pocket/'+name+'.webp'
   image.alt=''
   image.draggable=false
   return image

@@ -16,3 +16,6 @@
 !/public/spin/
 !/public/Nunito-OFL.txt
 .DS_Store
+
+!/.nojekyll
+!/fonts/

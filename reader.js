@@ -1,13 +1,14 @@
+const assets = import.meta.env?.BASE_URL ?? './public/'
 const reader=document.querySelector('#reader')
 const content=reader.querySelector('#content')
 export async function read(item,copy){
   const head=reader.querySelector('.paper-head')
   const image=head.querySelector('img')||new Image()
   image.alt=''
-  image.src='./pocket/'+item.toy+'.webp'
+  image.src=assets+'pocket/'+item.toy+'.webp'
   head.prepend(image)
   reader.querySelector('.paper-head span').textContent=item.label
-  const file='./guides/'+item.slug
+  const file=assets+'guides/'+item.slug
   const link=reader.querySelector('a')
   link.href=file+'.md'
   link.download=item.title+'.md'
